@@ -149,6 +149,20 @@ appium-ai-agent/
 
 ---
 
+## Built On a Production Framework
+
+This project is the open-source layer sitting on top of a production Appium 2 framework I built and maintain at my current company. That framework powers real iOS and Android test automation across multiple CI environments and includes:
+
+- Java + TestNG + Appium 2 (XCUITest + UIAutomator2), Page Object Model
+- Device config files per platform/OS version and BrowserStack cloud runner
+- Per-persona account credential management for multi-account test coverage
+- Emulator/simulator lifecycle scripts for local and CI runs
+- Gradle build with flags for cloud vs. local device selection and account switching
+
+The AI agent (this repo) plugs into that existing framework. It can invoke tests, capture session state, and stream Claude's reasoning back to the dashboard — without modifying the test code itself. Everything here is production-proven, not a toy project built for show.
+
+---
+
 ## Why I Built This
 
 Mobile test failures are one of the highest-friction parts of a QA engineer's day. After years working in iOS automation with Appium, I kept running into the same problem: a test fails in CI, the error is `NoSuchElementException`, and figuring out *why* requires pulling screenshots, reading XCUITest logs, and cross-referencing with recent app changes — often 20-30 minutes for a single failure.
